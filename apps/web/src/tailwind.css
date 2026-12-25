@@ -1,0 +1,5 @@
+/* The only file Tailwind processes. Component styles are SCSS and never use @apply or theme(). */
+@import 'tailwindcss' source(none);
+@import '../../../packages/ui/src/theme.css';
+@source './**/*.{ts,html}';
+@source '../../../packages/ui/src/**/*.{ts,html}';

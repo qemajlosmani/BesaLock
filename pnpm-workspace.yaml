@@ -1,0 +1,22 @@
+packages:
+  - tests
+  - release
+  - apps/*
+  - packages/*
+
+# Wait one day before accepting a new release, so that a hijacked package can be noticed first.
+minimumReleaseAge: 1440
+
+# Install scripts are blocked unless set to true here.
+allowBuilds:
+  better-sqlite3: true # loads the ready-made database library for Node.js
+  esbuild: true
+  '@parcel/watcher': false
+  lmdb: false
+  msgpackr-extract: false
+
+# Angular's test runner bundles our packages into the web app but loads their
+# dependencies from there, so these must be findable from every folder.
+publicHoistPattern:
+  - zod
+  - '@noble/*'

@@ -1,0 +1,14 @@
+{
+  "name": "@besalock/tests",
+  "private": true,
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@besalock/client": "workspace:*",
+    "@besalock/core": "workspace:*",
+    "@besalock/crypto": "workspace:*",
+    "@besalock/release": "workspace:*",
+    "@besalock/server": "workspace:*"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/crypto",
+    "packages/core",
+    "packages/client",
+    "apps/server",
+    "apps/cli",
+    "apps/extension/src",
+    "apps/extension/build.ts",
+    "tests",
+    "*.config.ts",
+    "besalock.ts",
+    "release"
+  ],
+  "exclude": ["**/node_modules", "**/dist"]
+}

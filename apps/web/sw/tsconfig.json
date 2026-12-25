@@ -1,0 +1,9 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "WebWorker", "WebWorker.Iterable"],
+    "types": [],
+    "paths": { "@besalock/*": ["../../../packages/*/src/index.ts"] }
+  },
+  "include": ["sw.ts"]
+}

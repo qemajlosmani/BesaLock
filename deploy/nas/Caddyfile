@@ -1,0 +1,34 @@
+{
+	admin off
+	# Nothing here asks the internet for a certificate, and nothing listens on port 80.
+	auto_https disable_redirects
+	skip_install_trust
+	default_sni {$BESALOCK_ADDRESS}
+	servers {
+		protocols h1 h2
+	}
+	pki {
+		ca local {
+			name BesaLock
+			intermediate_cn "BesaLock server certificates"
+			intermediate_lifetime 60d
+			root {
+				cert /root-certificate/root.crt
+				key /root-certificate/root.key
+			}
+		}
+	}
+}
+
+# Caddy makes and renews the certificate of the server by itself, from the root of this NAS.
+https://{$BESALOCK_ADDRESS}:8443 {
+	tls {
+		issuer internal {
+			lifetime 14d
+		}
+	}
+	# Answers of the API stay uncompressed: their size must not hint at secrets.
+	@pages not path /v1/*
+	encode @pages zstd gzip
+	reverse_proxy server:8787
+}

@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/data
+**/*.db*
+**/.env*
+.git
+.vscode
+tests/e2e/results

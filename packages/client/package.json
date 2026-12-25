@@ -1,0 +1,17 @@
+{
+  "name": "@besalock/client",
+  "private": true,
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/sample.ts"
+  },
+  "dependencies": {
+    "@besalock/core": "workspace:*",
+    "@besalock/crypto": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,11 @@
+{
+	admin off
+}
+
+# Caddy gets and renews the certificate for this address by itself.
+{$BESALOCK_DOMAIN} {
+	# Answers of the API stay uncompressed: their size must not hint at secrets.
+	@pages not path /v1/*
+	encode @pages zstd gzip
+	reverse_proxy server:8787
+}

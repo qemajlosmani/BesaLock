@@ -1,0 +1,14 @@
+{
+  "name": "@besalock/core",
+  "private": true,
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@besalock/crypto": "workspace:*",
+    "tldts": "7.6.10",
+    "zod": "4.6.7"
+  },
+  "sideEffects": false
+}

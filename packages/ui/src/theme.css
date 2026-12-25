@@ -1,0 +1,124 @@
+@import './fonts.css';
+@import './controls.css';
+@import './dropdown.css';
+
+/* Colours, spacing and basic controls, defined once for the web app and the extension popup.
+   Plain CSS for Tailwind. Component styles are SCSS and use the --bl-* variables below.
+   Based on the design of weos_frontend. Shades of text, badges and messages are darkened or
+   lightened where the original misses WCAG 2.1 AA. Fields keep its exact shades, as decided. */
+
+:root {
+  color-scheme: light dark;
+  /* One background for everything. Lines divide it, see --bl-rule. */
+  --bl-page: light-dark(#ffffff, #171c28);
+  --bl-surface: light-dark(#ffffff, #171c28);
+  --bl-raised: light-dark(#eff3f9, #1e2434);
+  /* Edge of fields and dropdowns: exactly the reference. */
+  --bl-line: light-dark(#eceff4, #2a3142);
+  /* Lines between areas, rows and boxes. Stronger, because nothing else divides them. */
+  --bl-rule: light-dark(#e1e5ec, #384258);
+  --bl-ink: light-dark(#435275, #f8fafc);
+  --bl-muted: light-dark(#686c72, #90949b);
+  --bl-accent: light-dark(#2869d0, #6295e5);
+  --bl-primary: light-dark(#2869d0, #2a6fdb);
+  --bl-on-primary: #ffffff;
+  --bl-selected: light-dark(#e8effb, #1c2d4b);
+  --bl-danger: light-dark(#bc4432, #e96f5c);
+  --bl-success: light-dark(#207a57, #2fb380);
+  --bl-warning: light-dark(#8f6423, #f2a93b);
+  /* Solid red button: white text has to be readable on it. */
+  --bl-danger-solid: light-dark(#c4402b, #c4402b);
+  /* Messages and badges: background, border and text of each kind. */
+  --bl-danger-bg: light-dark(#f9d6d2, #5c2118);
+  --bl-danger-border: light-dark(#e79d95, #933527);
+  --bl-danger-text: light-dark(#881b1b, #ef988b);
+  --bl-warning-bg: light-dark(#fcebcf, #614418);
+  --bl-warning-border: light-dark(#f1ca8a, #9b6c26);
+  --bl-warning-text: light-dark(#854d0e, #f7cb89);
+  --bl-success-bg: light-dark(#d4f1e4, #134833);
+  --bl-success-border: light-dark(#8fdab7, #1e7352);
+  --bl-success-text: light-dark(#115e3b, #82d1b3);
+  --bl-info-bg: light-dark(#dde8fb, #13405f);
+  --bl-info-border: light-dark(#bdd4f9, #1e6698);
+  --bl-info-text: light-dark(#1e4e8c, #82c5f4);
+  --bl-neutral-bg: light-dark(#e8eaed, #1e2434);
+  --bl-neutral-border: light-dark(#cbd0d6, #2a3142);
+  --bl-neutral-text: light-dark(#374151, #f8fafc);
+  --bl-tip: light-dark(#171c28, #f8fafc);
+  --bl-tip-text: light-dark(#f7f8fa, #10141d);
+  /* Fields only: exactly the values of the reference. */
+  --bl-brand: #2a6fdb;
+  --bl-field-alt: light-dark(#f8fafc, #1e2434);
+  --bl-field-muted: #81858d;
+  --bl-field-edge: rgb(18 18 23 / 0.03);
+  --bl-field-ring: rgb(42 111 219 / 0.25);
+  --bl-field-ring-danger: rgb(229 83 61 / 0.25);
+  --bl-field-shadow: 0 1px 2px light-dark(rgb(18 18 23 / 0.03), rgb(0 0 0 / 0.125));
+  --bl-shadow-md: 0 4px 12px light-dark(rgb(16 20 29 / 0.08), rgb(0 0 0 / 0.45));
+  --bl-shadow: 0 10px 24px rgb(16 20 29 / 0.12);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --font-weight-bold: 600;
+  --font-weight-semibold: 500;
+  --text-sm: 0.8125rem;
+  --text-lg: 1rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.375rem;
+  --shadow-panel: var(--bl-shadow);
+  --color-page: var(--bl-page);
+  --color-surface: var(--bl-surface);
+  --color-raised: var(--bl-raised);
+  --color-line: var(--bl-rule);
+  --color-ink: var(--bl-ink);
+  --color-muted: var(--bl-muted);
+  --color-accent: var(--bl-accent);
+  --color-success: var(--bl-success);
+  --color-selected: var(--bl-selected);
+  --color-danger: var(--bl-danger);
+  --color-warning: var(--bl-warning);
+}
+
+/* Browsers give the pages of an extension a font of their own, on body. It is stronger than
+   everything inside a layer. */
+html body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--bl-page);
+    color: var(--bl-ink);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bl-accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

@@ -1,0 +1,1033 @@
+/* Buttons, fields, badges, messages, tables and dialogs. Sizes and states follow weos_frontend.
+   Fields have exactly its values, see docs/design-elements.md: tests/e2e/fields.e2e.ts compares
+   what the browser shows with what was measured there. */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--bl-ink) 14%, var(--bl-surface));
+  border-radius: 0.375rem;
+  background: var(--bl-surface);
+  box-shadow: var(--bl-field-shadow);
+  color: var(--bl-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bl-ink) 4%, var(--bl-surface));
+  }
+
+  &:active:not(:disabled) {
+    background: color-mix(in srgb, var(--bl-ink) 8%, var(--bl-surface));
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &[aria-busy='true']::before {
+    content: '';
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: bl-spin 0.75s linear infinite;
+  }
+}
+
+@keyframes bl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility btn-primary {
+  border-color: var(--bl-primary);
+  background: var(--bl-primary);
+  color: var(--bl-on-primary);
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bl-primary) 85%, black);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--bl-primary) 35%, transparent);
+  }
+
+  &:active:not(:disabled) {
+    background: color-mix(in srgb, var(--bl-primary) 80%, black);
+    box-shadow: none;
+  }
+}
+
+/* Loses something. Outlined in lists, solid where a dialog asks. */
+@utility btn-danger {
+  border-color: var(--bl-danger);
+  color: var(--bl-danger);
+
+  &:hover:not(:disabled) {
+    border-color: var(--bl-danger-solid);
+    background: var(--bl-danger-solid);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--bl-danger-solid) 18%, transparent);
+    color: #ffffff;
+  }
+}
+
+@utility btn-danger-solid {
+  border-color: var(--bl-danger-solid);
+  background: var(--bl-danger-solid);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bl-danger-solid) 85%, black);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--bl-danger-solid) 35%, transparent);
+  }
+}
+
+@utility btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+@utility btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 0.375rem;
+  color: var(--bl-muted);
+  transition:
+    color 0.1s ease,
+    background-color 0.1s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--bl-raised);
+    color: var(--bl-ink);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@utility input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bl-line);
+  border-radius: 0.375rem;
+  background-color: var(--bl-surface);
+  box-shadow: var(--bl-field-shadow);
+  color: var(--bl-ink);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: var(--bl-field-muted);
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled, [readonly], :focus) {
+    background-color: var(--bl-field-alt);
+  }
+
+  &:focus,
+  &:has(> input:focus) {
+    border-color: var(--bl-field-edge);
+    outline: 0;
+    background-color: var(--bl-surface);
+    box-shadow:
+      var(--bl-field-shadow),
+      0 0 0 1px var(--bl-field-ring);
+  }
+
+  &[aria-invalid='true'] {
+    padding-right: calc(1.4em + 1rem);
+    border-color: var(--bl-field-edge);
+    background-image: url('./icons/alert-circle.svg');
+    background-position: right calc(0.35em + 0.25rem) center;
+    background-size: calc(0.7em + 0.5rem) calc(0.7em + 0.5rem);
+    background-repeat: no-repeat;
+    box-shadow:
+      var(--bl-field-shadow),
+      0 0 0 1px var(--bl-field-ring-danger);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: var(--bl-field-alt);
+    color: var(--bl-field-muted);
+    opacity: 0.55;
+  }
+
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+/* Together with input: a field with several lines. */
+@utility area {
+  min-height: 6rem;
+
+  &.input[aria-invalid='true'] {
+    background-position: top calc(0.35em + 0.25rem) right calc(0.35em + 0.25rem);
+  }
+}
+
+/* A field with a button or an icon inside its right edge. That place is taken, so the sign of an
+   error is left out there. */
+@utility field-box {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+
+  & > .input.input {
+    padding-right: 2.75rem;
+    background-image: none;
+  }
+}
+
+@utility field-action {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  display: inline-flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  color: var(--bl-field-muted);
+  transition:
+    color 0.1s ease,
+    background-color 0.1s ease;
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bl-field-alt);
+    color: var(--bl-ink);
+  }
+
+  &:focus-visible {
+    outline: 0;
+    color: var(--bl-brand);
+  }
+}
+
+/* Together with field-box: the magnifier in a search field. */
+@utility field-search {
+  &.field-box > .input.input {
+    padding-right: 2.375rem;
+  }
+
+  & > bl-icon {
+    position: absolute;
+    inset-block: 0;
+    right: 0.75rem;
+    align-items: center;
+    color: var(--bl-field-muted);
+    pointer-events: none;
+  }
+
+  &:focus-within > bl-icon {
+    color: var(--bl-ink);
+  }
+}
+
+@utility field-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--bl-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@utility field-hint {
+  margin-top: 0.25rem;
+  color: var(--bl-muted);
+  font-size: 0.75rem;
+}
+
+@utility field-error {
+  margin-top: 0.25rem;
+  color: var(--bl-danger);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Text next to a checkbox, radio button or switch. */
+@utility choice {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-size: 0.8125rem;
+}
+
+@utility check {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--bl-line);
+  border-radius: 0.375rem;
+  background-color: var(--bl-surface);
+  background-position: center;
+  background-repeat: no-repeat;
+  font-size: 0.875rem;
+  appearance: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:active {
+    filter: brightness(90%);
+  }
+
+  &:hover:not(:disabled, :checked) {
+    border-color: color-mix(in srgb, var(--bl-ink) 35%, var(--bl-surface));
+  }
+
+  &:focus {
+    outline: 0;
+  }
+
+  &:focus-visible {
+    border-color: var(--bl-brand);
+    box-shadow: 0 0 0 0.2rem var(--bl-field-ring);
+  }
+
+  &:checked {
+    border-color: var(--bl-brand);
+    background-color: var(--bl-brand);
+    background-image: url('./icons/check.svg');
+    background-size: calc((1.3em - 2px) * 0.72);
+  }
+
+  &:disabled {
+    border-color: var(--bl-line);
+    background-color: var(--bl-field-alt);
+    filter: none;
+    opacity: 0.55;
+  }
+
+  /* The text beside it. */
+  /* The words beside it. The box itself has the same strength, not half of it. */
+  .choice:has(> &:disabled) {
+    color: color-mix(in srgb, var(--bl-field-muted) 55%, transparent);
+  }
+}
+
+@utility radio {
+  border-radius: 50%;
+
+  &:checked {
+    background-image: radial-gradient(
+      circle closest-side,
+      #ffffff 50%,
+      transparent calc(50% + 0.5px)
+    );
+    background-size: calc(1.3em - 2px);
+  }
+}
+
+@utility switch {
+  --knob: light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.25));
+  width: 2.6em;
+  border-radius: 2.6em;
+  background-color: var(--bl-field-alt);
+  background-image: radial-gradient(
+    circle closest-side,
+    var(--knob) 75%,
+    transparent calc(75% + 0.5px)
+  );
+  background-position: left center;
+  background-size: calc(1.3em - 2px);
+  transition: background-position 0.15s ease-in-out;
+
+  &:focus {
+    --knob: rgb(0 0 0 / 0.25);
+    border-color: var(--bl-line);
+  }
+
+  &:checked {
+    --knob: #ffffff;
+    border-color: var(--bl-brand);
+    background-color: var(--bl-brand);
+    background-image: radial-gradient(
+      circle closest-side,
+      var(--knob) 75%,
+      transparent calc(75% + 0.5px)
+    );
+    background-position: right center;
+    background-size: calc(1.3em - 2px);
+  }
+}
+
+@utility range {
+  width: 100%;
+  height: 1.25rem;
+  background: transparent;
+  appearance: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 50rem;
+    background: color-mix(in srgb, var(--bl-ink) 18%, var(--bl-surface));
+  }
+
+  &::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 50rem;
+    background: color-mix(in srgb, var(--bl-ink) 18%, var(--bl-surface));
+  }
+
+  &::-webkit-slider-thumb {
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.3125rem;
+    border-radius: 50%;
+    background: var(--bl-primary);
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bl-primary);
+  }
+}
+
+@utility panel {
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.5rem;
+  background: var(--bl-surface);
+}
+
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--bl-neutral-border);
+  border-radius: 50rem;
+  background: var(--bl-neutral-bg);
+  color: var(--bl-neutral-text);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Tight, for counts and rows of a list. */
+@utility badge-sm {
+  padding: 0.0625rem 0.5rem;
+}
+
+@utility badge-warning {
+  border-color: var(--bl-warning-border);
+  background: var(--bl-warning-bg);
+  color: var(--bl-warning-text);
+}
+
+@utility badge-danger {
+  border-color: var(--bl-danger-border);
+  background: var(--bl-danger-bg);
+  color: var(--bl-danger-text);
+}
+
+/* In a list: only an edge, and a dot in the colour of what it says. */
+@utility badge-dot {
+  border-color: var(--bl-rule);
+  background: transparent;
+  color: var(--bl-muted);
+
+  &::before {
+    width: 0.375rem;
+    height: 0.375rem;
+    flex: none;
+    border-radius: 50%;
+    background: currentColor;
+    content: '';
+  }
+
+  &.badge-danger {
+    border-color: var(--bl-rule);
+    background: transparent;
+    color: var(--bl-danger);
+  }
+
+  &.badge-warning {
+    border-color: var(--bl-rule);
+    background: transparent;
+    color: var(--bl-warning);
+  }
+}
+
+/* The key that leads to a search field, shown in it until it is used. */
+@utility key-hint {
+  position: absolute;
+  top: 50%;
+  right: 2.25rem;
+  padding: 0 0.3125rem;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.25rem;
+  color: var(--bl-muted);
+  font-family: inherit;
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+  pointer-events: none;
+  transform: translateY(-50%);
+
+  .field-box:focus-within > & {
+    display: none;
+  }
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+@utility notice {
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--bl-info-border);
+  border-radius: 0.375rem;
+  background: var(--bl-info-bg);
+  color: var(--bl-info-text);
+  font-size: 0.8125rem;
+}
+
+@utility notice-danger {
+  border-color: var(--bl-danger-border);
+  background: var(--bl-danger-bg);
+  color: var(--bl-danger-text);
+}
+
+@utility notice-warning {
+  border-color: var(--bl-warning-border);
+  background: var(--bl-warning-bg);
+  color: var(--bl-warning-text);
+}
+
+@utility notice-success {
+  border-color: var(--bl-success-border);
+  background: var(--bl-success-bg);
+  color: var(--bl-success-text);
+}
+
+@utility menu {
+  min-width: 12.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.5rem;
+  background: var(--bl-surface);
+  box-shadow: var(--bl-shadow-md);
+  color: var(--bl-ink);
+}
+
+@utility menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--bl-raised);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+  }
+}
+
+@utility dialog {
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow: auto;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.75rem;
+  background: var(--bl-surface);
+  box-shadow: var(--bl-shadow);
+  color: var(--bl-ink);
+
+  &::backdrop {
+    background: rgb(16 20 29 / 0.35);
+    backdrop-filter: blur(3px);
+  }
+}
+
+@utility dialog-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--bl-info-bg);
+  color: var(--bl-info-text);
+}
+
+@utility dialog-icon-danger {
+  background: var(--bl-danger-bg);
+  color: var(--bl-danger-text);
+}
+
+@utility empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 20rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+@utility empty-disc {
+  display: grid;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 1rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bl-raised);
+  color: var(--bl-muted);
+}
+
+@utility empty-compact {
+  min-height: 0;
+  padding-block: 2rem;
+
+  & .empty-disc {
+    width: auto;
+    height: auto;
+    margin-bottom: 0.5rem;
+    background: transparent;
+  }
+}
+
+@utility empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+@utility bl-tip {
+  position: fixed;
+  inset: auto;
+  max-width: 17.5rem;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--bl-tip);
+  box-shadow: var(--bl-shadow-md);
+  color: var(--bl-tip-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+/* The form in front of the vaults is a little larger, as in the reference. */
+@utility btn-large {
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+@utility input-large {
+  &.input {
+    height: 2.75rem;
+    padding-block: 0.75rem;
+    font-size: 0.851rem;
+  }
+}
+
+/* Icons inside a button with text, a badge, a menu or a message, in the sizes of the reference. */
+@layer components {
+  .btn bl-icon svg {
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  .badge bl-icon svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  .menu bl-icon svg,
+  .notice bl-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* Pages: a title, then one topic below the other in a single column. Everything lies on the same
+   background. A small label names a topic, a thin line surrounds it. The width of the page decides,
+   not that of the window, so that the same parts fit beside a list and in the extension. */
+@utility page {
+  display: block;
+  container-type: inline-size;
+}
+
+/* For the help, with its list beside the text. */
+@utility page-wide {
+  --bl-column: 66rem;
+}
+
+@utility page-head {
+  display: block;
+  background: var(--bl-page);
+
+  /* The title of an entry stays in view, with what can be done. The line shows up as soon as
+     something disappears behind it. */
+  &.stays {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid transparent;
+    animation: bl-line-appears linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 1.5rem;
+  }
+}
+
+@keyframes bl-line-appears {
+  to {
+    border-color: var(--bl-rule);
+  }
+}
+
+@utility page-head-row {
+  display: flex;
+  max-width: var(--bl-column, 41rem);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 0.5rem;
+
+  /* As high in the view as in the form, so that nothing jumps when one becomes the other. */
+  .stays & {
+    min-height: 5rem;
+    padding-block: 0.875rem;
+  }
+}
+
+@utility page-head-main {
+  min-width: 7rem;
+  flex: 1;
+}
+
+@utility page-head-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+@utility page-head-text {
+  margin-top: 0.125rem;
+  color: var(--bl-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+@utility icon-tile {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.5rem;
+  color: var(--bl-accent);
+}
+
+@utility page-body {
+  display: flex;
+  max-width: var(--bl-column, 41rem);
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 2.5rem;
+}
+
+/* The first letter of an entry, or its icon. */
+@utility tile {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.375rem;
+  background: var(--bl-page);
+  color: var(--bl-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+@utility tile-large {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  color: var(--bl-ink);
+  font-size: 1.125rem;
+}
+
+/* The name of an entry in its form, where the view shows it. With little width it takes a line of
+   its own below the buttons. */
+@utility entry-name {
+  min-width: 0;
+  order: 3;
+  flex: 1 0 100%;
+
+  @container (min-width: 30rem) {
+    order: 0;
+    flex: 1 1 0;
+  }
+}
+
+@utility entry-actions {
+  display: flex;
+  order: 2;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Settings: the sections on the left, the chosen one on the right. */
+@utility settings-page {
+  display: block;
+  container-type: inline-size;
+}
+
+@utility settings-frame {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+@utility settings-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+
+  @container (min-width: 48rem) {
+    grid-template-columns: 12rem minmax(0, 40rem);
+    gap: 3rem;
+  }
+}
+
+@utility settings-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  margin-inline: -0.75rem;
+
+  & > a {
+    padding: 0.4375rem 0.75rem;
+    border-radius: 0.375rem;
+    color: var(--bl-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  & > a:hover {
+    color: var(--bl-ink);
+  }
+
+  & > a.active {
+    background: var(--bl-raised);
+    color: var(--bl-ink);
+  }
+
+  @container (min-width: 48rem) {
+    position: sticky;
+    top: 1rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-self: start;
+  }
+}
+
+@utility settings-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* One setting: its name and what it means on the left, the way to change it on the right. */
+@utility setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.875rem 1rem;
+}
+
+@utility card {
+  display: block;
+  min-width: 0;
+}
+
+@utility card-head {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.125rem;
+}
+
+@utility card-title {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  color: var(--bl-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  /* Names that people have chosen are shown as they wrote them. */
+  &.as-written {
+    color: var(--bl-ink);
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+@utility card-fold {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.25rem;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+
+  &:hover {
+    color: var(--bl-ink);
+  }
+
+  & .marker {
+    transition: transform 0.2s ease;
+  }
+
+  &[aria-expanded='false'] .marker {
+    transform: rotate(-90deg);
+  }
+}
+
+@utility card-box {
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.5rem;
+}
+
+@utility card-body {
+  padding: 1rem;
+}
+
+/* An action in a line of text, for example beside the name of a field. */
+@utility btn-text {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.25rem;
+  color: var(--bl-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* One of a few choices, shown side by side. The radio button inside is only hidden from view. */
+@utility tile-choice {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.375rem;
+  color: var(--bl-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: var(--bl-ink);
+  }
+
+  &:has(:checked) {
+    border-color: var(--bl-accent);
+    background: var(--bl-selected);
+    color: var(--bl-accent);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--bl-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* A line of a list that reaches the edges of its box, with buttons at its end. */
+@utility row-pad {
+  padding-right: 0.5rem;
+  padding-left: 1rem;
+}

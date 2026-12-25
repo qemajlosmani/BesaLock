@@ -1,0 +1,86 @@
+# BesaLock on a NAS, for the home network only. The guide is in README.md beside this file.
+name: besalock
+
+# The name of your NAS in your network, for example my-nas.local. Choose it once and keep it.
+x-address: &address change-me.local
+# The port behind the name. UGOS uses 80, 443, 9999 and 9443 itself.
+x-port: &port 8443
+
+x-limits: &limits
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options: { max-size: 5m, max-file: '3' }
+
+services:
+  # Runs for a moment at each start: folders, rights, the certificate, a backup to go back to.
+  prepare:
+    <<: *limits
+    image: &node node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
+    command: [node, /besalock/program/prepare.mjs]
+    environment: { BESALOCK_ADDRESS: *address, BESALOCK_PORT: *port }
+    network_mode: none
+    volumes: ['.:/besalock']
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    restart: 'no'
+
+  server:
+    <<: *limits
+    image: *node
+    command: [node, /app/start.mjs]
+    init: true
+    user: '8787:8787'
+    restart: unless-stopped
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+    environment:
+      NODE_ENV: production
+      BESALOCK_ADDRESS: *address
+      BESALOCK_PUBLIC_PORT: *port
+      BESALOCK_HOST: 0.0.0.0
+      BESALOCK_TRUST_PROXY: '1'
+      BESALOCK_DATABASE: /data/besalock.db
+      BESALOCK_BACKUPS: /backups
+    volumes:
+      - ./program:/app:ro
+      - ./data:/data
+      - ./backups:/backups
+    networks: [inside]
+    tmpfs: [/tmp]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/v1/meta').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 1s
+
+  proxy:
+    <<: *limits
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      server: { condition: service_healthy }
+    environment: { BESALOCK_ADDRESS: *address }
+    ports:
+      - target: 8443
+        published: *port
+        protocol: tcp
+    volumes:
+      - ./program/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certificates/root:/root-certificate:ro
+      - ./certificates/caddy:/data
+    tmpfs: [/config]
+    networks: [inside, outside]
+    cap_add: [NET_BIND_SERVICE]
+
+networks:
+  # The server itself can reach nothing on the internet and is reachable only through the proxy.
+  inside:
+    internal: true
+  outside:

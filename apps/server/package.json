@@ -1,0 +1,28 @@
+{
+  "name": "@besalock/server",
+  "private": true,
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./testing": "./src/testing/in-memory.ts"
+  },
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node26 --outfile=dist/server.js --external:better-sqlite3 --log-level=warning"
+  },
+  "dependencies": {
+    "@besalock/core": "workspace:*",
+    "@besalock/crypto": "workspace:*",
+    "@hono/node-server": "2.1.13",
+    "@hono/zod-openapi": "1.6.5",
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "esbuild": "0.28.2"
+  }
+}

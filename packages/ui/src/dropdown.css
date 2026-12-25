@@ -1,0 +1,136 @@
+/* Look of ng-select, as in weos_frontend. ng-select brings the layout itself; its themes are not
+   used. The library adds its layout after this file, hence the longer selectors. */
+
+.ng-select .ng-select-container {
+  height: 2.25rem;
+  align-items: center;
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+  border: 1px solid var(--bl-line);
+  border-radius: 0.375rem;
+  background-color: var(--bl-surface);
+  box-shadow: var(--bl-field-shadow);
+  color: var(--bl-ink);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* The shadow under the mouse comes from the theme of the library in the reference. */
+.ng-select:not(.ng-select-opened, .ng-select-focused) .ng-select-container:hover {
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+}
+
+.ng-select:hover:not(.ng-select-opened, .ng-select-focused, .ng-select-disabled)
+  .ng-select-container {
+  background-color: var(--bl-field-alt);
+}
+
+.ng-select.ng-select-opened > .ng-select-container,
+.ng-select.ng-select-focused > .ng-select-container {
+  border-color: var(--bl-field-edge);
+  box-shadow:
+    var(--bl-field-shadow),
+    0 0 0 1px var(--bl-field-ring);
+}
+
+.ng-select[aria-invalid='true'] > .ng-select-container {
+  border-color: var(--bl-field-edge);
+  box-shadow:
+    var(--bl-field-shadow),
+    0 0 0 1px var(--bl-field-ring-danger);
+}
+
+.ng-select.ng-select-disabled > .ng-select-container {
+  background-color: var(--bl-field-alt);
+  color: var(--bl-field-muted);
+  opacity: 0.55;
+}
+
+.ng-select:not(.ng-select-disabled) .ng-select-container,
+.ng-select:not(.ng-select-disabled, .ng-select-searchable) .ng-select-container * {
+  cursor: pointer;
+}
+
+.ng-select .ng-select-container .ng-value-container .ng-value {
+  max-width: 100%;
+}
+
+/* Lies over the shown value and takes what is typed. */
+.ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
+  inset: 0;
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+}
+
+.ng-select .ng-select-container .ng-value-container .ng-input > input {
+  color: var(--bl-ink);
+  line-height: 1.4;
+}
+
+.ng-select.ng-select-single .ng-arrow-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0.6875rem;
+  bottom: 0;
+  width: 1.125rem;
+  background: light-dark(#81858d, #f8fafc);
+  mask: url('./icons/chevron-down.svg') center / 1.125rem no-repeat;
+  pointer-events: none;
+}
+
+.cdk-overlay-pane .ng-dropdown-panel {
+  margin-block: 0.25rem;
+  border: 1px solid var(--bl-line);
+  border-radius: 0.5rem;
+  background: var(--bl-surface);
+  box-shadow: 0 4px 12px rgb(16 20 29 / 0.08);
+  color: var(--bl-ink);
+}
+
+.cdk-overlay-pane .ng-dropdown-panel.ng-select-bottom {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items {
+  padding: 0.25rem;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  margin: 3px;
+  background: var(--bl-surface);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked,
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected {
+  background: var(--bl-field-alt);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected {
+  font-weight: 500;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-disabled {
+  color: var(--bl-field-muted);
+  opacity: 0.55;
+}
+
+/* The field itself has to cover the box: the library makes it zero wide when it cannot be typed
+   into, and then screen readers and magnifiers have nothing to point at. */
+.ng-select.ng-select-single:not(.ng-select-searchable)
+  .ng-select-container
+  .ng-value-container
+  .ng-input {
+  pointer-events: auto;
+}
+
+.ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input > input[readonly] {
+  width: 100%;
+  cursor: pointer;
+}

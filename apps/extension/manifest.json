@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "BesaLock",
+  "version": "1.6.1",
+  "minimum_chrome_version": "126",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/locked-16.png",
+      "32": "icons/locked-32.png"
+    },
+    "default_popup": "popup/index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "alarms", "idle", "scripting", "storage", "unlimitedStorage"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'self'; frame-ancestors https: http://localhost:* http://127.0.0.1:*"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["frame/index.html"],
+      "matches": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "use_dynamic_url": true
+    }
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"]
+}

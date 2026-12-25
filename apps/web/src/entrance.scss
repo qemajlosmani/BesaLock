@@ -1,0 +1,87 @@
+// Always dark, in both appearances.
+.show {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(42 111 219 / 0.5), transparent 55%),
+    linear-gradient(160deg, #10141d, #171c28);
+  color: #f8fafc;
+
+  // Fine lines that fade out towards the edge.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(248 250 252 / 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgb(248 250 252 / 0.04) 1px, transparent 1px) 0 0 / 48px 48px;
+    mask-image: radial-gradient(circle at 60% 40%, #000, transparent 75%);
+  }
+
+  > div {
+    position: relative;
+  }
+}
+
+.lede {
+  color: rgb(248 250 252 / 0.72);
+  font-size: 0.9375rem;
+}
+
+.sheet {
+  fill: rgb(248 250 252 / 0.05);
+  stroke: rgb(248 250 252 / 0.14);
+}
+
+.bar {
+  fill: rgb(248 250 252 / 0.5);
+}
+
+.dot {
+  fill: rgb(248 250 252 / 0.28);
+}
+
+main > div {
+  animation: appear 0.25s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > div {
+    animation: none;
+  }
+}
+
+@media print {
+  .show {
+    display: none;
+  }
+}
+
+.help-window {
+  width: min(64rem, 100vw - 2rem);
+  max-width: none;
+  height: min(48rem, 100dvh - 2rem);
+  max-height: none;
+  flex-direction: column;
+  margin: auto;
+  border: 1px solid var(--bl-rule);
+  border-radius: 0.5rem;
+  background: var(--bl-surface);
+  color: var(--bl-ink);
+  box-shadow: var(--bl-shadow);
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background: rgb(16 20 29 / 0.5);
+  }
+}

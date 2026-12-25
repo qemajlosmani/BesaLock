@@ -1,0 +1,95 @@
+/* A light chip of its own, so that it can be read on every website. */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+main {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  color: #435275;
+  font:
+    14px/1.35 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid #2869d0;
+  outline-offset: -2px;
+}
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 6px;
+}
+.icon:hover {
+  filter: brightness(0.88);
+}
+/* Grey as long as BesaLock is locked. */
+.icon.locked img {
+  filter: grayscale(1);
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.list {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid #81858d;
+  border-radius: 8px;
+  background: #fff;
+}
+.list h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #eceff4;
+  font-size: 13px;
+  font-weight: 500;
+}
+.list h1 img {
+  width: 18px;
+  height: 18px;
+}
+.list ul {
+  flex: 1;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+.list li button {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: left;
+}
+.list li button:hover {
+  background: #eff3f9;
+}
+.list span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list span + span {
+  color: #686c72;
+  font-size: 13px;
+}
