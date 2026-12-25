@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+coverage/
+*.db
+*.db-*
+.env*
+data/
+tests/e2e/results/
+/.vs/BesaLock/FileContentIndex
